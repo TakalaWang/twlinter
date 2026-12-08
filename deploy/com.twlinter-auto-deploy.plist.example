@@ -7,7 +7,7 @@
 
   <key>ProgramArguments</key>
   <array>
-    <string>/PATH/TO/twlinter/deploy/auto-deploy.sh</string>
+    <string>/PATH/TO/twlinter-src/deploy/auto-deploy.sh</string>
   </array>
 
   <!-- launchd has a bare PATH; cargo and git must be reachable. -->
@@ -15,6 +15,9 @@
   <dict>
     <key>PATH</key>
     <string>/HOME/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <!-- Where .env, the binary and twlinter.log live (the bot's working dir). -->
+    <key>DEPLOY_DIR</key>
+    <string>/PATH/TO/twlinter</string>
   </dict>
 
   <key>StartInterval</key>
