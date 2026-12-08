@@ -19,6 +19,7 @@ target=$(git rev-parse origin/main)
 echo "$(date '+%F %T') deploying $target"
 # ff-only: refuse to clobber local edits on the server instead of resetting.
 git merge -q --ff-only origin/main
+make -s src/engine/s2t_data.rs   # generated, gitignored
 cargo build -q --release --features discord --bin twlinter-discord
 
 backup="$BIN.bak-$(date +%Y%m%d%H%M%S)"
