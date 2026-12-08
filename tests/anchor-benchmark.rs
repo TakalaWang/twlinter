@@ -15,13 +15,7 @@ use std::process::{Command, Stdio};
 use std::time::Instant;
 
 fn binary_path() -> std::path::PathBuf {
-    let mut path = std::env::current_exe().unwrap();
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.push("twlinter");
-    path
+    std::path::PathBuf::from(env!("CARGO_BIN_EXE_twlinter"))
 }
 
 fn run_lint_json(input: &str, extra_args: &[&str]) -> (String, std::time::Duration) {

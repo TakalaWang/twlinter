@@ -7,13 +7,7 @@ use std::io::Write;
 use std::process::{Command, Output, Stdio};
 
 fn binary_path() -> std::path::PathBuf {
-    let mut path = std::env::current_exe().unwrap();
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.push("twlinter");
-    path
+    std::path::PathBuf::from(env!("CARGO_BIN_EXE_twlinter"))
 }
 
 fn run_lint_stdin(extra_args: &[&str], input: &str) -> Output {
