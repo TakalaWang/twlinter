@@ -930,6 +930,7 @@ def detect_conflicts(
             "not_before:",
             "not_after:",
         )
+        VALID_POSITIONAL_BARE = ("word_end",)
         pc = rule.get("positional_clues")
         if pc is not None and not isinstance(pc, list):
             warnings.append(
@@ -943,7 +944,7 @@ def detect_conflicts(
                     f"got {type(clue).__name__}"
                 )
                 continue
-            if not any(
+            if clue not in VALID_POSITIONAL_BARE and not any(
                 clue.startswith(op) and len(clue) > len(op)
                 for op in VALID_POSITIONAL_OPS
             ):

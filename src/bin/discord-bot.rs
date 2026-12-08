@@ -78,16 +78,16 @@ impl EventHandler for Handler {
                         Ok(decisions) => decisions,
                         Err(error) => {
                             tracing::warn!(%error, "discarding invalid Gemini context decision");
-                            Vec::new()
+                            context_request.keep_all()
                         }
                     },
                     Ok(Err(error)) => {
                         tracing::warn!(%error, "Gemini context decision failed");
-                        Vec::new()
+                        context_request.keep_all()
                     }
                     Err(error) => {
                         tracing::warn!(%error, "Gemini worker failed");
-                        Vec::new()
+                        context_request.keep_all()
                     }
                 }
             }

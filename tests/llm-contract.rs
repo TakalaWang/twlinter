@@ -62,3 +62,17 @@ fn context_request_carries_ruleset_conditions_and_allows_keep() {
     .unwrap();
     assert_eq!(decisions[0].selected, None);
 }
+
+#[test]
+fn keep_all_leaves_context_dependent_terms_untouched() {
+    // Used when Gemini fails: no context judgment means no context fix.
+    let engine = CoreEngine::from_embedded(CoreOptions::default()).unwrap();
+    let text = "大家早上好";
+    let analysis = engine.analyze(text);
+    let request = ContextRequest::from_analysis(text, &analysis);
+    assert!(!request.issues.is_empty());
+
+    let result = engine.apply(&analysis, &request.keep_all()).unwrap();
+    assert_eq!(result.text, text);
+    assert!(!result.changed);
+}

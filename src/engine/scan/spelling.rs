@@ -9,7 +9,8 @@ use crate::rules::ruleset::{Issue, IssueType, ProfileConfig};
 
 use super::rule_ir::{self, MatchContext};
 use super::{
-    clamp_at_excluded, PositionalClue, Scanner, CONTEXT_WINDOW_CHARS, POSITIONAL_WINDOW_CHARS,
+    clamp_at_excluded, is_cjk_ideograph, PositionalClue, Scanner, CONTEXT_WINDOW_CHARS,
+    POSITIONAL_WINDOW_CHARS,
 };
 
 // Per-rule bitflags gating optional filter stages in process_spelling_match.
@@ -327,6 +328,11 @@ pub(crate) fn check_positional_clues(
                 let (ws, we) =
                     *after_win.get_or_insert_with(|| positional_bounds_after(text, end, excluded));
                 if text[ws..we].contains(term.as_str()) {
+                    return false;
+                }
+            }
+            PositionalClue::WordEnd => {
+                if text[end..].chars().next().is_some_and(is_cjk_ideograph) {
                     return false;
                 }
             }
