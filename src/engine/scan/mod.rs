@@ -265,6 +265,9 @@ pub(crate) enum PositionalClue {
     NotBefore(String),
     /// TERM must NOT appear within POSITIONAL_WINDOW_CHARS chars BEFORE the match.
     NotAfter(String),
+    /// The match must not run into a following CJK ideograph (it ends a word):
+    /// 早上好！ fires, 早上好像 does not.
+    WordEnd,
 }
 
 impl PositionalClue {
@@ -287,6 +290,9 @@ impl PositionalClue {
         }
         if let Some(t) = s.strip_prefix("adjacent:").filter(|t| !t.is_empty()) {
             return Some(PositionalClue::Adjacent(t.to_string()));
+        }
+        if s == "word_end" {
+            return Some(PositionalClue::WordEnd);
         }
         None
     }
@@ -2232,6 +2238,36 @@ mod tests {
             1,
             "should fire when 函式 is adjacent before: {issues:?}"
         );
+    }
+
+    #[test]
+    fn positional_word_end_requires_non_han_after_match() {
+        let rules = vec![SpellingRule {
+            from: "早上好".into(),
+            to: vec!["早安".into()],
+            rule_type: RuleType::CrossStrait,
+            disabled: false,
+            context: None,
+            english: None,
+            context_clues: None,
+            negative_context_clues: None,
+            exceptions: None,
+            positional_clues: Some(vec!["word_end".into()]),
+            tags: None,
+            editorial_confidence: None,
+        }];
+        let scanner = Scanner::new(rules, vec![]);
+
+        for greeting in ["大家早上好", "大家早上好！", "早上好 everyone", "早上好～"]
+        {
+            assert_eq!(scanner.scan(greeting).issues.len(), 1, "{greeting}");
+        }
+        for not_greeting in ["他早上好像有空", "早上好幾個人", "早上好冷"] {
+            assert!(
+                scanner.scan(not_greeting).issues.is_empty(),
+                "{not_greeting}"
+            );
+        }
     }
 
     #[test]

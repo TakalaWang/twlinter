@@ -101,6 +101,19 @@ impl ContextRequest {
                 .collect(),
         }
     }
+
+    /// Decisions that keep every context-dependent term as written. Used when
+    /// the model cannot be asked: no context judgment means no context fix.
+    pub fn keep_all(&self) -> Vec<crate::core::IssueDecision> {
+        self.issues
+            .iter()
+            .map(|issue| crate::core::IssueDecision {
+                offset: issue.offset,
+                found: issue.found.clone(),
+                selected: None,
+            })
+            .collect()
+    }
 }
 
 /// Reject model output unless every decision points to the exact issue and

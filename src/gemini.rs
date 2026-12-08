@@ -22,7 +22,7 @@ impl GeminiClient {
     pub fn new(api_key: impl Into<String>, model: impl Into<String>) -> Self {
         let agent = ureq::Agent::new_with_config(
             ureq::config::Config::builder()
-                .timeout_global(Some(Duration::from_secs(8)))
+                .timeout_global(Some(Duration::from_secs(15)))
                 .build(),
         );
         Self {

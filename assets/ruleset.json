@@ -6400,7 +6400,7 @@
       "type": "cross_strait",
       "context": "@domain 日常",
       "english": "good morning",
-      "exceptions": ["早上好像", "早上好幾", "早上好多"]
+      "positional_clues": ["word_end"]
     },
     {
       "from": "易失性",

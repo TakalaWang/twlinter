@@ -450,6 +450,7 @@ pub struct SpellingRule {
     /// - `adjacent:TERM` — TERM must be immediately adjacent (no gap)
     /// - `not_before:TERM` — TERM must NOT appear within 20 chars after
     /// - `not_after:TERM` — TERM must NOT appear within 20 chars before
+    /// - `word_end` — the match must not be followed by a CJK ideograph
     ///
     /// All positive conditions must pass (AND). Any negative condition vetoes.
     /// When both context_clues and positional_clues are present, both must
