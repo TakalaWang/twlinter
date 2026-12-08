@@ -356,3 +356,18 @@ fn mixed_content_corpus_basic_validation() {
         }
     }
 }
+
+#[test]
+fn morning_greeting_rule_skips_zao_shang_hao_xiang() {
+    let (scanner, _) = load_scanner();
+    let found = |text: &str| -> Vec<String> {
+        scanner
+            .scan(text)
+            .issues
+            .into_iter()
+            .map(|i| i.found)
+            .collect()
+    };
+    assert!(!found("但他早上好像有可頌").contains(&"早上好".to_string()));
+    assert!(found("大家早上好！").contains(&"早上好".to_string()));
+}

@@ -189,6 +189,13 @@
       "english": "triode"
     },
     {
+      "from": "上下文窗口",
+      "to": ["上下文視窗"],
+      "type": "cross_strait",
+      "context": "@domain IT。AI 技術文件常用「上下文視窗」",
+      "english": "context window"
+    },
+    {
       "from": "上網本",
       "to": ["小筆電"],
       "type": "cross_strait",
@@ -334,13 +341,6 @@
       "type": "cross_strait",
       "context": "@domain 資料結構",
       "english": "union (set theory)"
-    },
-    {
-      "from": "上下文窗口",
-      "to": ["上下文視窗"],
-      "type": "cross_strait",
-      "context": "@domain IT。AI 技術文件常用「上下文視窗」",
-      "english": "context window"
     },
     {
       "from": "中國台灣",
@@ -6399,7 +6399,8 @@
       "to": ["早安"],
       "type": "cross_strait",
       "context": "@domain 日常",
-      "english": "good morning"
+      "english": "good morning",
+      "exceptions": ["早上好像", "早上好幾", "早上好多"]
     },
     {
       "from": "易失性",
@@ -7022,18 +7023,18 @@
       "context_clues": ["程式", "軟體", "系統", "電腦", "網路"]
     },
     {
-      "from": "模塊",
-      "to": ["模組"],
-      "type": "cross_strait",
-      "context": "@domain 程式設計",
-      "english": "module"
-    },
-    {
       "from": "模型上下文協議",
       "to": ["模型上下文協定"],
       "type": "cross_strait",
       "context": "@domain IT。AI 技術文件常用「模型上下文協定」",
       "english": "Model Context Protocol"
+    },
+    {
+      "from": "模塊",
+      "to": ["模組"],
+      "type": "cross_strait",
+      "context": "@domain 程式設計",
+      "english": "module"
     },
     {
       "from": "模式識別",
@@ -13357,23 +13358,23 @@
   ],
   "case_rules": [
     {
-      "term": "API",
-      "alternatives": ["Api", "api", "APIs"]
-    },
-    {
       "term": "A2A"
     },
     {
       "term": "AGENTS.md"
     },
     {
+      "term": "API",
+      "alternatives": ["Api", "api", "APIs"]
+    },
+    {
       "term": "Agent2Agent Protocol"
     },
     {
-      "term": "Antigravity CLI"
+      "term": "Anthropic"
     },
     {
-      "term": "Anthropic"
+      "term": "Antigravity CLI"
     },
     {
       "term": "Apps SDK"
@@ -13383,10 +13384,10 @@
       "alternatives": ["BSC"]
     },
     {
-      "term": "ChatGPT"
+      "term": "CLAUDE.md"
     },
     {
-      "term": "CLAUDE.md"
+      "term": "ChatGPT"
     },
     {
       "term": "Claude Code"
@@ -13398,10 +13399,10 @@
       "term": "Facebook"
     },
     {
-      "term": "Gemini CLI"
+      "term": "GEMINI.md"
     },
     {
-      "term": "GEMINI.md"
+      "term": "Gemini CLI"
     },
     {
       "term": "GitHub"
@@ -13444,10 +13445,10 @@
       "term": "Python"
     },
     {
-      "term": "React"
+      "term": "R"
     },
     {
-      "term": "R"
+      "term": "React"
     },
     {
       "term": "Rust"

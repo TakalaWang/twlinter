@@ -15,7 +15,9 @@ use twlinter::core::{CoreAnalysis, CoreEngine, CoreOptions};
 use twlinter::discord_config::{
     set_feature, spelling_rule, ChannelConfig, DiscordConfig, DiscordLinter, ServerConfig,
 };
-use twlinter::discord_policy::{automatic_reply, rewrite_is_safe, rewrite_reply, rewrite_request};
+use twlinter::discord_policy::{
+    automatic_reply, rewrite_adds_issues, rewrite_is_safe, rewrite_reply, rewrite_request,
+};
 use twlinter::engine::disambig::DisambigStats;
 use twlinter::gemini::GeminiClient;
 use twlinter::llm::{validate_context_response, ContextRequest};
@@ -181,7 +183,9 @@ impl Handler {
                     && self
                         .linter
                         .lint(&response.rewritten_text, server, channel)
-                        .is_some_and(|lint| lint.output.issues.is_empty()) =>
+                        .is_some_and(|lint| {
+                            !rewrite_adds_issues(&analysis.issues, &lint.output.issues)
+                        }) =>
             {
                 Some(rewrite_reply(&response.rewritten_text))
             }
