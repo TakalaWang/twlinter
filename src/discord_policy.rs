@@ -87,6 +87,19 @@ pub fn protected_spans(text: &str) -> Vec<ProtectedSpan> {
         .collect()
 }
 
+/// A rewrite may keep wording the original already had (the linter can be
+/// wrong, e.g. 早上好 inside 早上好像); it must not introduce new issues.
+// ponytail: compares by `found` only; a rewrite that reverts a real fix to
+// the original term still passes — tighten with per-issue decisions if seen.
+pub fn rewrite_adds_issues(
+    original: &[crate::rules::ruleset::Issue],
+    rewritten: &[crate::rules::ruleset::Issue],
+) -> bool {
+    rewritten
+        .iter()
+        .any(|issue| !original.iter().any(|o| o.found == issue.found))
+}
+
 pub fn rewrite_is_safe(request: &crate::llm::RewriteRequest, rewritten: &str) -> bool {
     request
         .protected_spans

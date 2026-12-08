@@ -1,8 +1,11 @@
 #![cfg(feature = "discord")]
 
 use twlinter::core::CoreResult;
-use twlinter::discord_policy::{automatic_reply, protected_spans, rewrite_is_safe, rewrite_reply};
+use twlinter::discord_policy::{
+    automatic_reply, protected_spans, rewrite_adds_issues, rewrite_is_safe, rewrite_reply,
+};
 use twlinter::llm::RewriteRequest;
+use twlinter::rules::ruleset::{Issue, IssueType, Severity};
 
 #[test]
 fn protected_discord_content_must_survive_rewrite() {
@@ -46,4 +49,22 @@ fn automatic_reply_rejects_empty_output() {
         changed: true,
     };
     assert!(automatic_reply(&result).is_none());
+}
+
+#[test]
+fn rewrite_may_keep_original_wording_but_not_add_issues() {
+    let issue = |offset, found: &str| {
+        Issue::new(
+            offset,
+            found.len(),
+            found,
+            vec!["x".into()],
+            IssueType::CrossStrait,
+            Severity::Warning,
+        )
+    };
+    let original = [issue(6, "早上好")];
+    // Gemini restored 早上好像 at a different offset: allowed.
+    assert!(!rewrite_adds_issues(&original, &[issue(3, "早上好")]));
+    assert!(rewrite_adds_issues(&original, &[issue(3, "視頻")]));
 }
